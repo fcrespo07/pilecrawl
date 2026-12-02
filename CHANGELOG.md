@@ -1,4 +1,5 @@
 ## Sin publicar
+- (#116) Modo oculto **Sin mejoras** para pruebas: sin cartas, hiperperks ni recargas, sin ranking ni récords. Se abre con `?sinperks` en la dirección del juego; no aparece en la portada.
 
 ## 0.42.11 — 2026-11-27
 - (#115) Portal: el SDK de CrazyGames ya no retrasa el arranque del juego. Se espera como mucho 1,5 s al guardado del portal; si tarda más, el juego empieza con el guardado local. Baja el tiempo de carga que mide el QA del portal (29 s, límite 20 s).

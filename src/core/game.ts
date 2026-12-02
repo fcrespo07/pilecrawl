@@ -201,6 +201,8 @@ export class Game {
     this.mode = mode;
     const def = MODES[mode];
     if (def.fixedBestLevel !== undefined) this.bestLevel = def.fixedBestLevel;
+    // sin mejoras no hay cartas que elegir: ni recargas ni hiperperk
+    if (def.noPerks) this.rerolls = 0;
     this.rng = makeRng(this.seed);
     this.perkRng = makeRng((this.seed ^ 0x9e3779b9) >>> 0);
     this.hyperRng = makeRng((this.seed ^ 0x2545f491) >>> 0);
@@ -1109,6 +1111,12 @@ export class Game {
       this.linesIntoLevel -= this.linesNeeded();
       const beaten = this.bossNow();
       this.level++;
+      // sin mejoras: sube de nivel sin cartas, hiperperk ni recargas
+      if (MODES[this.mode].noPerks) {
+        this.events.emit('levelup', { level: this.level });
+        this.syncBoss();
+        continue;
+      }
       if (beaten) {
         this.rerolls++;
         if (beaten.id === 'monolith') this.victory = true;

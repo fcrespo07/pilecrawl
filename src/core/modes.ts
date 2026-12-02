@@ -1,7 +1,7 @@
 // Modos de juego. Todos usan las mismas reglas de `game.ts`; cada modo solo cambia
 // la semilla, los desbloqueos o cuándo termina la partida.
 
-export type ModeId = 'normal' | 'daily' | 'timed' | 'tutorial' | 'expedition';
+export type ModeId = 'normal' | 'daily' | 'timed' | 'tutorial' | 'expedition' | 'sinperks';
 
 export interface ModeDef {
   id: ModeId;
@@ -21,6 +21,10 @@ export interface ModeDef {
   tutorial?: boolean;
   /** Progresión entre partidas (`expedition.ts`): sin ranking ni récords del arcade, y no sale en el selector. */
   expedition?: boolean;
+  /** Modo oculto: no sale en la portada ni en el último modo elegido; se abre con `?sinperks` en la dirección. */
+  hidden?: boolean;
+  /** Sin cartas de mejora, hiperperks ni recargas: sube de nivel sin elegir nada. Sin ranking ni récords. */
+  noPerks?: boolean;
   /** Tiene niveles jefe (cada tercer nivel) y su oferta de recompensa. Solo Expedición: el arcade no los tiene. */
   bosses?: boolean;
   /** Nivel a partir del cual la velocidad sube más despacio (curva propia del modo). */
@@ -78,11 +82,20 @@ export const MODES: Record<ModeId, ModeDef> = {
     gravityStep: 6,
     linesCap: 8,
   },
+  sinperks: {
+    id: 'sinperks',
+    name: 'Sin mejoras',
+    desc: 'Sin cartas, hiperperks ni recargas. Sin ranking.',
+    timeLimitMs: 0,
+    starterPerk: false,
+    hidden: true,
+    noPerks: true,
+  },
 };
 
 export const MODE_IDS = Object.keys(MODES) as ModeId[];
 /** Los modos que se eligen en la portada (el tutorial tiene su propio botón). */
-export const PLAY_MODE_IDS = MODE_IDS.filter((id) => !MODES[id].tutorial && !MODES[id].expedition);
+export const PLAY_MODE_IDS = MODE_IDS.filter((id) => !MODES[id].tutorial && !MODES[id].expedition && !MODES[id].hidden);
 
 export const isModeId = (v: unknown): v is ModeId => typeof v === 'string' && Object.hasOwn(MODES, v);
 
