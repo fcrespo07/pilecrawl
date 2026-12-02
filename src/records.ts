@@ -2,7 +2,7 @@
 // tres minutos de contrarreloj no se comparan con una partida sin límite.
 import { isModeId, MODES, type ModeId } from './core/modes';
 
-const BEST_KEY: Record<Exclude<ModeId, 'daily' | 'tutorial'>, string> = {
+const BEST_KEY: Record<Exclude<ModeId, 'daily' | 'tutorial' | 'sinperks'>, string> = {
   normal: 'blockrogue.best',
   timed: 'blockrogue.best.timed',
   expedition: 'blockrogue.best.exp',
@@ -43,7 +43,7 @@ function loadDaily(): DailyRecord | null {
 
 /** Récord del modo. En el diario, solo cuenta el de `date` (el de otro día no vale). */
 export function loadBest(mode: ModeId, date: string): number {
-  if (mode === 'tutorial') return 0;
+  if (mode === 'tutorial' || mode === 'sinperks') return 0;
   if (mode === 'daily') {
     const d = loadDaily();
     return d && d.date === date ? d.best : 0;
@@ -53,7 +53,7 @@ export function loadBest(mode: ModeId, date: string): number {
 
 /** Guarda la puntuación si mejora el récord. Devuelve si lo ha mejorado. */
 export function submitScore(mode: ModeId, date: string, score: number): boolean {
-  if (mode === 'tutorial' || score <= loadBest(mode, date)) return false;
+  if (mode === 'tutorial' || mode === 'sinperks' || score <= loadBest(mode, date)) return false;
   if (mode === 'daily') write(DAILY_KEY, JSON.stringify({ date, best: score } satisfies DailyRecord));
   else write(BEST_KEY[mode], String(score));
   return true;
@@ -63,7 +63,7 @@ export function submitScore(mode: ModeId, date: string, score: number): boolean 
 export function loadLastMode(): ModeId {
   const m = read(MODE_KEY);
   // el tutorial no se elige en la portada: no puede quedar como último modo
-  return isModeId(m) && !MODES[m].tutorial && !MODES[m].expedition ? m : 'normal';
+  return isModeId(m) && !MODES[m].tutorial && !MODES[m].expedition && !MODES[m].hidden ? m : 'normal';
 }
 
 export function saveLastMode(mode: ModeId) {

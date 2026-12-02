@@ -140,6 +140,8 @@ export class UI {
   startGame(date: string) {
     this.date = date;
     this.timedKey = '';
+    // sin mejoras no hay cartas, hiperperk ni recargas que enseñar: se quitan del HUD
+    document.body.classList.toggle('no-perks', !!MODES[this.game.mode].noPerks);
     window.clearTimeout(this.overTimer);
     for (const id of ['over', 'pause', 'perks']) this.hide(id);
     this.perksOpen = false;

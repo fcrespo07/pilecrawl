@@ -69,6 +69,8 @@ export const en: Record<Key, string> = {
   'mode.tutorial.desc': 'Learn the controls, upgrades and the hyper perk in a short game.',
   'mode.expedition.name': 'Expedition',
   'mode.expedition.desc': 'Each run gives shards to buy permanent upgrades. No ranking.',
+  'mode.sinperks.name': 'No upgrades',
+  'mode.sinperks.desc': 'No cards, hyperperks or rerolls. No ranking.',
   'panel.best': 'Your best',
   'panel.dailyToday': "Today's daily",
   'panel.week': 'Game, this week',
