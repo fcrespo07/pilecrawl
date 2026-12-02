@@ -1,4 +1,6 @@
 ## Sin publicar
+
+## 0.43.0 — 2026-12-02
 - (#116) Modo oculto **Sin mejoras** para pruebas: sin cartas, hiperperks ni recargas, sin ranking ni récords. Se abre con `?sinperks` en la dirección del juego; no aparece en la portada.
 
 ## 0.42.11 — 2026-11-27
