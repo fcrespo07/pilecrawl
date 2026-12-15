@@ -1648,3 +1648,10 @@ body[data-quick] .quick-keys kbd { font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .coach-cue kbd, .cue-finger { animation: none !important; } }
 body.portrait .coach-cue kbd { font-size: 24px; }
 body.portrait .coach-cue .cue-label { font-size: 18px; }
+
+/* Modo sin mejoras (oculto): sin cartas, hiperperk ni recargas que mostrar. */
+body.no-perks #hyper-box,
+body.no-perks #rerolls-box,
+body.no-perks #streak-odds {
+  display: none;
+}

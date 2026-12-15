@@ -193,7 +193,7 @@ function wireAudioAndFeel() {
     audio.setIntensity(level);
     // el tutorial y el laboratorio no cuentan para desbloquear rarezas
     // la Expedición (con mejoras permanentes) tampoco: desbloquearía rarezas del arcade sin merecerlo
-    if (game.mode !== 'tutorial' && !MODES[game.mode].expedition && !game.sandbox) recordBestLevel(level);
+    if (game.mode !== 'tutorial' && !MODES[game.mode].expedition && !MODES[game.mode].noPerks && !game.sandbox) recordBestLevel(level);
   });
   ev.on('revive', () => audio.revive());
   ev.on('streakUp', ({ tier, tierUp }) => { if (tierUp) audio.streakTier(tier); });
@@ -339,7 +339,7 @@ function disarmQuit() {
 }
 
 /** Se puede guardar y reanudar una partida normal, diaria, contrarreloj o de Expedición (no el tutorial ni el laboratorio). */
-const canSave = () => currentRun !== null && !game.sandbox && game.mode !== 'tutorial';
+const canSave = () => currentRun !== null && !game.sandbox && game.mode !== 'tutorial' && !MODES[game.mode].noPerks;
 
 function setPaused(p: boolean) {
   ui.setPaused(p);
@@ -480,7 +480,7 @@ function resumeRun() {
   setPaused(true);
 }
 
-async function startRun(forced?: 'tutorial' | 'expedition' | 'normal') {
+async function startRun(forced?: 'tutorial' | 'expedition' | 'normal' | 'sinperks') {
   if (starting) return;
   starting = true;
   // entre una partida acabada y la siguiente, el portal puede mostrar un anuncio (el tutorial no)
@@ -591,7 +591,7 @@ function onKeyDown(e: KeyboardEvent) {
       e.preventDefault();
       if (st === 'over' && endPressBlocked()) return;
       // tras fallar el tutorial, Enter lo repite; el resto de veces, la partida elegida en la portada
-      void startRun(st === 'over' && (game.mode === 'tutorial' || game.mode === 'expedition') ? game.mode : undefined);
+      void startRun(st === 'over' && (game.mode === 'tutorial' || game.mode === 'expedition' || game.mode === 'sinperks') ? game.mode : undefined);
     }
     return;
   }
@@ -766,12 +766,14 @@ async function boot() {
   document.getElementById('home-btn')!.addEventListener('click', () => showHome(true));
   document.getElementById('retry-btn')!.addEventListener('click', () => {
     if (endPressBlocked()) return;
-    void startRun(game.mode === 'expedition' ? 'expedition' : undefined);
+    void startRun(game.mode === 'expedition' || game.mode === 'sinperks' ? game.mode : undefined);
   });
 
   wireAudioAndFeel();
   wireTouch();
   showHome(true);
+  // modo oculto sin mejoras: solo con ?sinperks en la dirección (no sale en la portada)
+  if (new URLSearchParams(location.search).has('sinperks')) void startRun('sinperks');
 
   renderer.app.ticker.add((t) => {
     const dt = Math.min(t.deltaMS, 50);

@@ -68,6 +68,8 @@ export const es = {
   'mode.tutorial.desc': 'Aprende los controles, las mejoras y la hiperperk en una partida corta.',
   'mode.expedition.name': 'Expedición',
   'mode.expedition.desc': 'Cada partida da fragmentos para comprar mejoras permanentes. Sin ranking.',
+  'mode.sinperks.name': 'Sin mejoras',
+  'mode.sinperks.desc': 'Sin cartas, hiperperks ni recargas. Sin ranking.',
   'panel.best': 'Tus mejores',
   'panel.dailyToday': 'Diario de hoy',
   'panel.week': 'Partida, semana',
